@@ -5,7 +5,7 @@ window.CALENDRIER = {
   pour: "Vava",
   de: "ton copain",
   cases: [
-    { jour: 1,  texte: "Premier jour de décembre, première case 🎄 Tous les matins jusqu'à Noël, t'as un petit truc qui t'attend ici. Juste pour toi.", photo: "", vocal: "" },
+    { jour: 1,  texte: "Premier jour, premiers boosters 🦄 Montre-moi ce que t\'as eu !", photo: "", vocal: "" },
     { jour: 2,  texte: "C'est le jour du Pix ! T'as révisé, tu connais tes trucs. Prends ton temps sur chaque question, tu vas gérer. Je pense à toi 💪", photo: "", vocal: "" },
     { jour: 3,  texte: "Bon pour : un chocolat chaud offert, quand tu veux ☕ Tu me montres cette case et c'est validé.", photo: "", vocal: "" },
     { jour: 4,  texte: "Petit rappel du jour : tu comptes pour moi. Même les semaines où je suis à fond dans mes trucs.", photo: "", vocal: "" },
