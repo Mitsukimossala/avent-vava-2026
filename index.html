@@ -1,34 +1,72 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calendrier de l'Avent 🎄</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<title>🦄 Pour toi 🦄</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:linear-gradient(160deg,#2b1055,#7a2a6b 55%,#c94b6d);min-height:100vh;color:#fff}
-h1{text-align:center;margin:28px 12px 4px;font-size:1.9rem}p.sub{text-align:center;margin:0 12px 20px;opacity:.85}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto;padding:0 14px 40px}
-.c{aspect-ratio:1;border-radius:16px;border:none;font:600 1.4rem Fredoka,sans-serif;color:#fff;cursor:pointer;position:relative;box-shadow:0 4px 12px #0004;transition:transform .15s}
-.c:nth-child(4n+1){background:#e85d8f}.c:nth-child(4n+2){background:#8e5be8}.c:nth-child(4n+3){background:#f0a04b}.c:nth-child(4n){background:#3fb6a8}
-.c.lock{filter:grayscale(.6) brightness(.7);cursor:default}.c.lock::after{content:"🔒";position:absolute;bottom:4px;right:6px;font-size:.8rem}
-.c.vu::after{content:"✨";position:absolute;bottom:4px;right:6px;font-size:.8rem}.c:not(.lock):active{transform:scale(.94)}
-.m{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px}.m.on{display:flex}
-.card{background:#fff6fb;color:#3a1840;border-radius:22px;max-width:420px;width:100%;padding:24px;text-align:center;animation:pop .3s}
-@keyframes pop{from{transform:scale(.8);opacity:0}}.card h2{margin:0 0 10px;color:#c94b6d}.card p{font-size:1.15rem;line-height:1.45}
-.card img{max-width:100%;border-radius:14px;margin-top:8px}.card audio{width:100%;margin-top:10px}
-.card button{margin-top:14px;background:#c94b6d;color:#fff;border:none;border-radius:99px;padding:10px 22px;font:600 1rem Fredoka}
-.snow{position:fixed;top:-10px;pointer-events:none;animation:fall linear infinite;opacity:.8}@keyframes fall{to{transform:translateY(110vh)}}
+*{box-sizing:border-box}body{margin:0;font-family:Fredoka,system-ui,sans-serif;color:#5b2a6e;min-height:100vh;overflow-x:hidden;
+background:linear-gradient(170deg,#ffd6ec 0%,#e9d5ff 30%,#cfe8ff 55%,#d7fbe8 78%,#fff3c4 100%);background-attachment:fixed}
+.rainbow{background:linear-gradient(90deg,#ff7eb6,#ffb36b,#ffe46b,#7ee0a1,#6fc3ff,#b48cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:5}
+#gate h1{font-size:2.2rem;margin:0 0 6px}#gate input{font:600 1.4rem Fredoka;text-align:center;border:3px solid #ffb3d9;border-radius:99px;padding:12px 20px;width:200px;outline:none;color:#5b2a6e;background:#fff}
+#gate button,.btn{margin-top:14px;font:700 1.05rem Fredoka;color:#fff;border:none;border-radius:99px;padding:12px 28px;background:linear-gradient(90deg,#ff7eb6,#b48cff);box-shadow:0 6px 16px #b48cff66;cursor:pointer}
+#err{color:#e0457b;height:1.2em;margin-top:8px}.hide{display:none!important}
+header{text-align:center;padding:26px 12px 6px}header h1{font-size:2.3rem;margin:0}header p{margin:6px 0 0;font-size:1.05rem}
+.collage{display:flex;justify-content:center;margin:18px auto 8px;height:170px;position:relative;max-width:420px}
+.collage img{width:130px;height:160px;object-fit:cover;border:6px solid #fff;border-bottom-width:22px;border-radius:6px;box-shadow:0 8px 18px #0002;position:absolute}
+.collage img:nth-child(1){left:8%;transform:rotate(-9deg)}.collage img:nth-child(2){left:calc(50% - 65px);transform:rotate(3deg);z-index:2}.collage img:nth-child(3){right:8%;transform:rotate(10deg)}
+.sticker{position:absolute;width:86px;right:-6px;top:-24px;z-index:3;filter:drop-shadow(0 4px 6px #0003);border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:18px auto;padding:0 14px}
+.c{aspect-ratio:1;border-radius:20px;border:3px solid #fff;font:700 1.45rem Fredoka;color:#fff;cursor:pointer;position:relative;box-shadow:0 5px 12px #b48cff44;text-shadow:0 2px 4px #0003;transition:transform .15s;overflow:hidden;background-size:cover;background-position:center}
+.c:nth-child(6n+1){background-color:#ff8fc4}.c:nth-child(6n+2){background-color:#c39bff}.c:nth-child(6n+3){background-color:#7cc8ff}.c:nth-child(6n+4){background-color:#7fe0b0}.c:nth-child(6n+5){background-color:#ffc46b}.c:nth-child(6n){background-color:#ff9f8f}
+.c span{position:relative;z-index:1}.c.vu::before{content:"";position:absolute;inset:0;background:#ffffff55}
+.c.lock{filter:saturate(.5) brightness(.92);cursor:default}.c.lock::after{content:"🔒";position:absolute;bottom:3px;right:5px;font-size:.75rem}
+.c.today{animation:glow 1.6s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 5px #fff,0 0 22px #ff7eb6}}
+.c:not(.lock):active{transform:scale(.93)}.c .h{position:absolute;top:3px;left:6px;font-size:.7rem}
+h2.sec{text-align:center;font-size:1.6rem;margin:30px 0 4px}
+.strip{display:flex;gap:14px;overflow-x:auto;padding:16px 18px 26px;scroll-snap-type:x mandatory}
+.pol{flex:0 0 170px;background:#fff;padding:8px 8px 34px;border-radius:6px;box-shadow:0 8px 16px #0002;scroll-snap-align:center;position:relative}
+.pol:nth-child(odd){transform:rotate(-3deg)}.pol:nth-child(even){transform:rotate(3deg)}
+.pol img{width:100%;height:200px;object-fit:cover;border-radius:3px}.pol b{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:600 1.15rem Caveat;color:#7a4b8c}
+footer{text-align:center;padding:10px 0 40px;font-size:.95rem}
+.m{position:fixed;inset:0;background:#5b2a6e99;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.m.on{display:flex}
+.card{background:#fff;border-radius:26px;max-width:420px;width:100%;padding:16px 18px 20px;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.6,1);border:4px solid #ffd6ec;max-height:92vh;overflow:auto}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}.card img{width:100%;max-height:52vh;object-fit:cover;border-radius:18px}
+.card h3{margin:12px 0 6px;font-size:1.5rem}.card p{font-size:1.15rem;line-height:1.45;margin:6px 4px}.card audio{width:100%;margin-top:8px}
+.fx{position:fixed;pointer-events:none;z-index:1;animation:fall linear infinite;top:-30px}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 </style></head><body>
-<h1 id="t"></h1><p class="sub">Une case par jour, chaque matin jusqu'à Noël</p><div class="grid" id="g"></div>
-<div class="m" id="m"><div class="card"><h2 id="mh"></h2><p id="mt"></p><div id="mm"></div><button onclick="m.classList.remove('on')">Fermer</button></div></div>
-<script src="data.js"></script><script>
-const D=window.CALENDRIER,g=document.getElementById('g'),m=document.getElementById('m');
-document.getElementById('t').textContent="🎄 Pour "+D.pour+" 🎄";
+<div id="gate"><div style="font-size:3rem">🦄💖</div><h1 class="rainbow">Un secret pour toi</h1><p>Le code, c'est notre date 💫</p>
+<input id="pw" inputmode="numeric" placeholder="jj/mm" autocomplete="off"><button onclick="go()">Ouvrir ✨</button><div id="err"></div></div>
+<div id="app" class="hide">
+<header><h1 class="rainbow">🦄 Pour Vava 🦄</h1><p>Une case par jour, chaque matin jusqu'à Noël 🌈</p>
+<div class="collage" id="col"></div></header>
+<div class="grid" id="g"></div>
+<h2 class="sec rainbow">📸 Nous deux</h2><div class="strip" id="st"></div>
+<footer>💖 de ton copain 💖</footer></div>
+<div class="m" id="m" onclick="if(event.target==this)this.classList.remove('on')"><div class="card"><img id="mi"><h3 class="rainbow" id="mh"></h3><p id="mt"></p><div id="ma"></div><button class="btn" onclick="m.classList.remove('on')">Fermer 💖</button></div></div>
+<script>
+const $=id=>document.getElementById(id),m=$('m');
+['💖','✨','🌈','⭐','🦄','💜'].forEach((e,k)=>{for(let i=0;i<4;i++){const s=document.createElement('div');s.className='fx';s.textContent=e;s.style.left=Math.random()*100+'vw';s.style.fontSize=(12+Math.random()*14)+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.opacity=.55;document.body.appendChild(s)}});
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+$('pw').addEventListener('keydown',e=>{if(e.key=='Enter')go()});
+async function go(){const code=$('pw').value.replace(/\D/g,'');$('err').textContent='…';
+try{const S=await (await fetch('secret.json')).json();
+const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(S.s),iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(S.i)},key,b64(S.d));
+const D=JSON.parse(new TextDecoder().decode(pt));try{localStorage.code=code}catch(e){}show(D)}
+catch(e){$('err').textContent='Raté 🙈 essaie encore'}}
+function show(D){$('gate').classList.add('hide');$('app').classList.remove('hide');const P=D.ph;
+$('col').innerHTML=D.header.map(k=>`<img src="${P[k]}">`).join('')+`<img class="sticker" src="${P[D.sticker]}">`;
+const caps=['notre sapin 🎄','toi + moi','les grimaces 😜','💖','le parc 🌳','encore nous','l\'aquarium 🐠','La Défense ✨'];
+$('st').innerHTML=D.strip.map((k,i)=>`<div class="pol"><img src="${P[k]}"><b>${caps[i]||'💖'}</b></div>`).join('');
 const now=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
-const P=k=>+now.find(x=>x.type==k).value,Y=P('year'),Mo=P('month'),Dd=P('day');
-const open=j=>Y>2026||(Y==2026&&Mo==12&&Dd>=j);
-const vu=JSON.parse(localStorage.vu||'[]');
-D.cases.forEach(c=>{const b=document.createElement('button');b.className='c'+(open(c.jour)?(vu.includes(c.jour)?' vu':''):' lock');b.textContent=c.jour;
-b.onclick=()=>{if(!open(c.jour)){b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],200);return}
-document.getElementById('mh').textContent='Jour '+c.jour;document.getElementById('mt').textContent=c.texte;
-let h='';if(c.photo)h+=`<img src="${c.photo}" alt="">`;if(c.vocal)h+=`<audio controls src="${c.vocal}"></audio>`;document.getElementById('mm').innerHTML=h;
-m.classList.add('on');if(!vu.includes(c.jour)){vu.push(c.jour);localStorage.vu=JSON.stringify(vu);b.classList.add('vu')}};g.appendChild(b)});
-for(let i=0;i<25;i++){const s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(s)}
+const g2=k=>+now.find(x=>x.type==k).value,Y=g2('year'),Mo=g2('month'),Dd=g2('day');
+const open=j=>Y>2026||(Y==2026&&Mo==12&&Dd>=j),isT=j=>Y==2026&&Mo==12&&Dd==j;
+const vu=JSON.parse(localStorage.vu||'[]');const H=['💖','🦄','⭐','🌈','✨','💜'];
+D.cases.forEach((c,i)=>{const b=document.createElement('button');const o=open(c.jour);
+b.className='c'+(o?(vu.includes(c.jour)?' vu':''):' lock')+(isT(c.jour)?' today':'');b.innerHTML=`<span class="h">${H[i%6]}</span><span>${c.jour}</span>`;
+if(o&&vu.includes(c.jour)){b.style.backgroundImage=`url(${P[c.photo]})`}
+b.onclick=()=>{if(!o){b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],220);return}
+$('mi').src=P[c.photo];$('mh').textContent='Jour '+c.jour+' '+H[i%6];$('mt').textContent=c.texte;$('ma').innerHTML=c.vocal?`<audio controls src="${c.vocal}"></audio>`:'';
+m.classList.add('on');if(!vu.includes(c.jour)){vu.push(c.jour);localStorage.vu=JSON.stringify(vu);b.classList.add('vu');b.style.backgroundImage=`url(${P[c.photo]})`}};$('g').appendChild(b)})}
+try{if(localStorage.code){$('pw').value=localStorage.code;go()}}catch(e){}
 </script></body></html>
